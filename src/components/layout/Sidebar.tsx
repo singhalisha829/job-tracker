@@ -42,6 +42,12 @@ export default function Sidebar() {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
 
+    // several items can match (/applications and /applications/new), so the longest href wins
+    const activeHref = navigationItems
+        .map((item)=>item.href)
+        .filter((href)=>pathname === href || pathname.startsWith(`${href}/`))
+        .sort((a,b)=>b.length - a.length)[0];
+
     return(
         <>
         {/* Mobile toggle */}
@@ -57,8 +63,8 @@ export default function Sidebar() {
         )}
 
         {/* Sidebar */}
-        <aside className={`flex flex-col h-screen w-64 border-r border-slate-600 transition-transform duration-300 md:translate-x-0
-            ${isOpen?"translate-x-0":"translate-x-full"}`}>
+        <aside className={`flex flex-col h-screen w-64 border-r border-slate-600 transition-transform duration-300 md:translate-x-0 md:static
+            ${isOpen?"translate-x-0":"-translate-x-full"}`}>
             {/* Logo */}
             <div className="flex h-16 border-b items-center px-6">
                 <h1 className="text-xl font-bold text-slate-600">
@@ -71,7 +77,7 @@ export default function Sidebar() {
                 {navigationItems.map((item)=>{
                     const Icon = item.icon;
 
-                    const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                    const isActive = item.href === activeHref;
 
                     return(
                         <Link

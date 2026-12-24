@@ -1,0 +1,15 @@
+import Link from "next/link";
+import type { Application } from "@/features/applications/types";
+
+export default function ApplicationCard({ application }: { application: Application }) {
+    return (
+        <Link
+            href={`/applications/${application.id}`}
+            className="block min-h-20 w-full wrap-break-word bg-white rounded-md border border-gray-300 p-2"
+        >
+            <p><strong>{application.company}</strong></p>
+            <p className="text-sm">{application.role} | {application.location}</p>
+            <p className="text-sm">{application.appliedAt}</p>
+        </Link>
+    );
+}
