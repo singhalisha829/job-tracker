@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { useId } from "react";
 
 interface DropdownOption {
     label:string;
@@ -26,7 +27,8 @@ export default function Dropdown({
     onChange,
     ...props
 }:DropdownProps){
-    const dropdownId = id ?? props.name;
+    const generatedId = useId();
+    const dropdownId = id ?? generatedId;
 
     return(
         <div className="w-full space-y-2">

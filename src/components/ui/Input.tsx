@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement>{
     label?:string;
     error?:string;
@@ -10,7 +12,8 @@ export default function Input({
     className='',
     ...props
 }:InputProps) {
-      const inputId = id ?? props.name;
+      const generatedId = useId();
+      const inputId = id ?? generatedId;
 
       return(
         <div className="flex flex-col gap-2">
