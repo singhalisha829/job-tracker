@@ -1,7 +1,17 @@
-export default function SelectedApplicationPage(){
+import { Suspense } from "react";
+
+// params is only known at request time, so it is awaited inside a Suspense boundary
+async function ApplicationDetails({params}:{params: Promise<{id:string}>}){
+    const { id } = await params;
+    return <h1>Applications-{id}</h1>;
+}
+
+export default function SelectedApplicationPage({params}:{params: Promise<{id:string}>}){
     return(
         <div>
-            <h1>Applications-90</h1>
+            <Suspense fallback={<p>Loading...</p>}>
+                <ApplicationDetails params={params}/>
+            </Suspense>
         </div>
     )
 }

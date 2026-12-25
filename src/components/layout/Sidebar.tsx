@@ -52,7 +52,7 @@ export default function Sidebar() {
         <>
         {/* Mobile toggle */}
         <button 
-            className="fixed top-4 left-4 md:hidden bg-slate-900 text-white"
+            className="fixed top-4 left-4 z-60 md:hidden bg-slate-900 text-white"
             onClick={()=>setIsOpen(!isOpen)}> 
             {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -63,10 +63,10 @@ export default function Sidebar() {
         )}
 
         {/* Sidebar */}
-        <aside className={`flex flex-col h-screen w-64 border-r border-slate-600 transition-transform duration-300 md:translate-x-0 md:static
-            ${isOpen?"translate-x-0":"-translate-x-full"}`}>
+        <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col h-screen w-64 bg-white border-r border-slate-600 transition-transform duration-300 
+        md:translate-x-0 md:static ${isOpen?"translate-x-0":"-translate-x-full"}`}>
             {/* Logo */}
-            <div className="flex h-16 border-b items-center px-6">
+            <div className="flex h-16 border-b items-center pl-16 pr-6 md:pl-6">
                 <h1 className="text-xl font-bold text-slate-600">
                     Job Tracker
                 </h1>
