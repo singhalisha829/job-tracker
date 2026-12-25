@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Application } from "@/features/applications/types";
+import { formatDate } from "@/utils/formatDate";
 
 export default function ApplicationCard({ application }: { application: Application }) {
     return (
@@ -9,7 +10,7 @@ export default function ApplicationCard({ application }: { application: Applicat
         >
             <p><strong>{application.company}</strong></p>
             <p className="text-sm">{application.role} | {application.location}</p>
-            <p className="text-sm">{application.appliedAt}</p>
+            <p className="text-sm">{formatDate(application.appliedAt)}</p>
         </Link>
     );
 }
