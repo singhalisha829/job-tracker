@@ -19,6 +19,7 @@ const jobLocationOptions=[
     {label:'Bengaluru',value:'Bengaluru'},
     {label:'Delhi',value:'Delhi'},
     {label:'Hyderabad',value:'Hyderabad'},
+    {label:'Remote',value:'Remote'},
     {label:'All locations',value:'All locations'}
 ]
 
@@ -58,12 +59,18 @@ export default function BoardsPage(){
             </div>
 
             <div className="flex gap-2">
+                <div className="w-64">
                 <Input label='Search' placeholder="Search company or role" value={filters.search}
                 onChange={(e)=>setFilters({...filters,search:e.target.value})}/>
+                </div>
+                <div className="w-64">
                 <Dropdown label='Location' value={filters.location} options={jobLocationOptions} 
                 onChange={value=>setFilters({...filters,location:value})}/>
+                </div>
+                <div className="w-64">
                 <Dropdown label='Applied within' options={appliedWithinOptions} value={filters.appliedAt} 
                 onChange={value=>setFilters({...filters,appliedAt:value,minDate:getMinDate(value)})}/>
+                </div>
             </div>
 
             <Board applications={filteredApplications}/>
