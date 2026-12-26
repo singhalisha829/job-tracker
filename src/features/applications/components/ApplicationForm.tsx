@@ -6,6 +6,7 @@ import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Dropdown from "@/components/ui/Dropdown";
 import { STATUSES } from "../types";
+import Stepper from "@/components/ui/Stepper";
 
 const STEPS = ['Job','Contact','Review'];
 
@@ -56,10 +57,8 @@ export function ApplicationForm({initialValues,onValuesChange}:Props){
     }
 
     return(
-        <form onSubmit={handleSubmit} noValidate className=" space-y-4">
-            <p>
-                Steps {step + 1} of {STEPS.length}: {STEPS[step]}
-            </p>
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <Stepper steps={STEPS} currentStep={step} />
 
             <Card className="space-y-4 md:grid grid-cols-2 gap-2">
             {!isReview && 
@@ -87,19 +86,20 @@ export function ApplicationForm({initialValues,onValuesChange}:Props){
             }
 
             {isReview && (
-                <dl>
+                <dl className="col-span-2">
                     {STEP_FIELDS.flat().map((field)=>(
                         <div key={field} className="flex gap-2">
-                        <dt className="font-medium">{LABELS[field]}:</dt>
+                        <dt className="font-bold">{LABELS[field]}:</dt>
                         <dd>{values[field] || "Not provided"}</dd>
                         </div>
                     ))}
                 </dl>
             )}
 
-        <div className="flex gap-2">
+        <div className="col-span-2 flex gap-2">
         {step > 0 && (
           <Button
+            type="button"
             variant="secondary"
             onClick={() => dispatch({ type: "previousStep" })}
           >

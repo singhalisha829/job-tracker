@@ -9,7 +9,7 @@ export default function NewApplicationPage(){
     if(!isLoaded) return <p>Loading...</p>
     return(
         <div>
-            <h1 className="text-2xl font-bold">Add Application</h1>
+            <h1 className="text-2xl font-bold mb-4">Add Application</h1>
             <ApplicationForm initialValues={draft} onValuesChange={setDraft} />
         </div>
     )
