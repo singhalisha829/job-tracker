@@ -8,7 +8,7 @@ export default function TableHeader({
     ...props
 }:TableHeaderProps) {
     return(
-        <thead className={`bg-gray-200 ${className}`} {...props}>
+        <thead className={`bg-gray-200 dark:bg-gray-800 ${className}`} {...props}>
             {children}
         </thead>
     )

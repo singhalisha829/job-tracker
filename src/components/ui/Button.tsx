@@ -10,8 +10,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant,string> = {
-    primary:"bg-indigo-700 text-white hover:bg-indigo-900",
-    secondary:"bg-white text-gray-900 border border-gray-400 hover:bg-gray-300",
+    primary:"bg-indigo-700 text-white hover:bg-indigo-900 dark:bg-indigo-600 dark:hover:bg-indigo-500",
+    secondary:"bg-white text-gray-900 border border-gray-400 hover:bg-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 dark:hover:bg-gray-700",
     danger:"bg-red-600 text-white hover:bg-red-700",
 };
 

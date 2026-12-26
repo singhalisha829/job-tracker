@@ -52,7 +52,7 @@ export default function Sidebar() {
         <>
         {/* Mobile toggle */}
         <button 
-            className="fixed top-4 left-4 z-60 md:hidden bg-slate-900 text-white"
+            className="fixed top-4 left-4 z-60 md:hidden bg-slate-900 text-white dark:bg-slate-700"
             onClick={()=>setIsOpen(!isOpen)}> 
             {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -63,11 +63,11 @@ export default function Sidebar() {
         )}
 
         {/* Sidebar */}
-        <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col h-screen w-64 bg-white border-r border-slate-600 transition-transform duration-300 
+        <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col h-screen w-64 bg-white dark:bg-gray-900 border-r border-slate-600 dark:border-gray-700 transition-transform duration-300 
         md:translate-x-0 md:static ${isOpen?"translate-x-0":"-translate-x-full"}`}>
             {/* Logo */}
-            <div className="flex h-16 border-b items-center pl-16 pr-6 md:pl-6">
-                <h1 className="text-xl font-bold text-slate-600">
+            <div className="flex h-16 border-b dark:border-gray-700 items-center pl-16 pr-6 md:pl-6">
+                <h1 className="text-xl font-bold text-slate-600 dark:text-slate-200">
                     Job Tracker
                 </h1>
             </div>
@@ -89,8 +89,8 @@ export default function Sidebar() {
                             text-sm font-medium transition-colors
                             ${
                                 isActive
-                                ? "bg-slate-900 text-white"
-                                : "text-slate-600 hover:bg-slate-100"
+                                ? "bg-slate-900 text-white dark:bg-indigo-700"
+                                : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-gray-800"
                             }
                             `}
                         >
@@ -101,9 +101,9 @@ export default function Sidebar() {
                 })}
 
                 {/* Logout */}
-                <div className="border-t p-4">
+                <div className="border-t dark:border-gray-700 p-4">
                     <button 
-                        className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50"
+                        className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
                         onClick={()=>{}}>
                         <LogOut size={20}/>
                         Logout

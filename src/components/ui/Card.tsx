@@ -10,8 +10,8 @@ export default function Card({
   return (
     <div
       className={`
-        rounded-xl border border-slate-200
-        bg-white p-6 shadow-sm
+        rounded-xl border border-slate-200 dark:border-gray-700
+        bg-white p-6 shadow-sm dark:bg-gray-800
         ${className}
       `}
     >

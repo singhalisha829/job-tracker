@@ -8,7 +8,7 @@ export default function TableRow({
     ...props
 }:TableRowProps) {
     return(
-        <tr className={`border-b border-gray-500 transition-colors hover:bg-gray-100 ${className}`} {...props}>
+        <tr className={`border-b border-gray-500 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800 ${className}`} {...props}>
             {children}
         </tr>
     )

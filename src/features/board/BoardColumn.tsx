@@ -8,8 +8,8 @@ interface BoardColumnProps {
 
 export default function BoardColumn({ status, applications }: BoardColumnProps) {
     return (
-        <div className="w-64 bg-gray-200 rounded-md p-4 space-y-2">
-            <div className="flex justify-between text-sm font-bold text-gray-700">
+        <div className="w-64 bg-gray-200 dark:bg-gray-800 rounded-md p-4 space-y-2">
+            <div className="flex justify-between text-sm font-bold text-gray-700 dark:text-gray-300">
                 <h2 className="capitalize">{status}</h2>
                 <span>{applications.length}</span>
             </div>

@@ -68,7 +68,7 @@ export default function ApplicationTable({ applications }: { applications: Appli
                         </TableCell>
                         <TableCell>
                             <span onClick={()=>router.push(`applications/${application.id}`)}
-                            className="text-indigo-700 underline cursor-pointer">
+                            className="text-indigo-700 dark:text-indigo-400 underline cursor-pointer">
                             {application.company}
                             </span>
                             </TableCell>

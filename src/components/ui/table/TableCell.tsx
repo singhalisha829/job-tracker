@@ -29,7 +29,7 @@ export default function TableCell({
         scope="col"
         colSpan={colSpan}
         rowSpan={rowSpan}
-        className={`${sharedStyles} ${alignStyles[align]} font-semibold text-gray-700 ${className}`}>
+        className={`${sharedStyles} ${alignStyles[align]} font-semibold text-gray-700 dark:text-gray-300 ${className}`}>
             {children}
         </th>
         )
@@ -39,7 +39,7 @@ export default function TableCell({
         <td 
         colSpan={colSpan}
         rowSpan={rowSpan}
-        className={`${sharedStyles} ${alignStyles[align]} font-semibold text-gray-700 ${className}`}>
+        className={`${sharedStyles} ${alignStyles[align]} font-semibold text-gray-700 dark:text-gray-300 ${className}`}>
             {children}
         </td>
     )
