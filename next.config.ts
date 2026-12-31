@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    const api = process.env.PORT_API ?? "http://localhost:4000";
+    return [{ source: "/api/:path*", destination: `${api}/api/:path*`}]
+  },
 };
 
 export default nextConfig;
