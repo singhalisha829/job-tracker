@@ -12,3 +12,13 @@ export default function DashboardLayout({children}: {children: React.ReactNode})
         </div>
     )
 }
+
+// Sidebar calls usePathname() to highlight the active link, 
+// and your app has cacheComponents: true in next.config.ts.
+
+// With that setting, Next.js prerenders as much of each page 
+// as it can at build time. That causes a problem on one of your routes:
+
+// /applications/[id]: the id isn't known until someone requests the page,
+//  and you have no generateStaticParams. 
+// The pathname is therefore unknown at build time, and usePathname() suspends.

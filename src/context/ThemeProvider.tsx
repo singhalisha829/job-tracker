@@ -23,10 +23,10 @@ function subscribe(listener:()=>void){
     }
 }
 
-// The browser fires a storage event when localStorage is changed by another tab on the same site. This line tells it to call listener when that happens.
+// The browser fires a storage event when localStorage is changed by another tab on the same site. 
+// This line tells it to call listener when that happens.
 
 // Say you have your app open in tabs A and B, and you switch to dark in tab A:
-
 // --Tab B receives the storage event, so it re-reads the value and turns dark too.
 // --Tab A doesn't receive the event, because it made the change itself.
 

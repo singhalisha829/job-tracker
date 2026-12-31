@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export default function useLocalStorage<T>(key:string, initialValue: T){
     const [initial] = useState(initialValue);
-    // Why happens if initialValue is used directly instead of storing it in state?
+    // What happens if initialValue is used directly instead of storing it in state?
     // It depends on what you pass in. The load effect lists it as a dependency, 
     // so it would become [key, initialValue], and React compares dependencies by reference.
     // It works for strings, numbers, booleans, etc but an inline object or array, such as [] or { company: "" }
