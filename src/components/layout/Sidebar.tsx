@@ -1,8 +1,10 @@
 'use client';
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { X, Menu, LayoutDashboard, Settings, KanbanSquare, BriefcaseBusiness, PlusCircle, Code2, LogOut} from "lucide-react";
 import Link from "next/link";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { logout } from "@/features/auth/api";
 
 const navigationItems = [
     {
@@ -41,7 +43,15 @@ const navigationItems = [
 export default function Sidebar() {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
-
+    const router = useRouter();
+    const queryClient = useQueryClient();
+    const { mutate:logoutUser, isPending, error} = useMutation({
+        mutationFn:logout,
+        onSuccess:() =>{
+            queryClient.clear();
+            router.replace("/login");
+        }
+    })
     // several items can match (/applications and /applications/new), so the longest href wins
     const activeHref = navigationItems
         .map((item)=>item.href)
@@ -104,10 +114,14 @@ export default function Sidebar() {
                 <div className="border-t dark:border-gray-700 p-4">
                     <button 
                         className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
-                        onClick={()=>{}}>
+                        type="button"
+                        disabled={isPending}
+                        onClick={() => logoutUser()}
+                        >
                         <LogOut size={20}/>
-                        Logout
+                        {isPending ? "Logging out..." : "Logout"}
                     </button>
+                    {error && <p role="alert" className="px-4 text-sm text-red-500">{error.message}</p>}
                 </div>
             </nav>
         </aside>
